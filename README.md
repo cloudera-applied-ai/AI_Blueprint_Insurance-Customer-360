@@ -27,6 +27,7 @@
 - [Prerequisites](#prerequisites)
 - [Hardware Requirements](#hardware-requirements)
 - [Documentation](#documentation)
+- [License](#license)
 
 ## Overview
 
@@ -47,6 +48,18 @@ or businesses.
 ## Demo
 
 **Reprise / walkthrough:** [https://app.getreprise.com/present/9ydqpz6](https://app.getreprise.com/present/9ydqpz6)
+
+The walkthrough covers end-to-end use of the blueprint on Cloudera AI:
+
+- Importing the AMP and running the automated setup jobs (dependencies, UI build, warehouse seed,
+  churn training, application start).
+- Exploring a **Customer 360** profile: policies, investments, interactions, and churn risk.
+- Using **AI insights**, the **retention playbook**, and **generated outreach** (email, SMS, call)
+  when an LLM provider is configured.
+- **Portfolio** and **copilot** views for book-level KPIs and natural-language analytics questions.
+
+For a hands-on lab without Reprise, follow [Quickstart / Guide](#quickstart--guide) or
+[docs/CAI_APPLICATION.md](docs/CAI_APPLICATION.md).
 
 ## Use Case
 
@@ -199,7 +212,7 @@ No GPU is required; LLM inference runs on the external provider.
 | Deployment | Minimum |
 | --- | --- |
 | Launchable / demo (AMP) | Application: 2 vCPU, 4 GiB RAM. Setup jobs: up to 2 vCPU, 4 GiB RAM each (from `.project-metadata.yaml`) |
-| Production / enterprise | _To be determined._ Size against the customer's warehouse (CDW / Iceberg) and LLM endpoint |
+| Production / enterprise | **Application tier:** scale vCPU/RAM with concurrent dashboard users (start at 4 vCPU, 8 GiB RAM for moderate teams). **Data platform:** size CDW or Iceberg for customer, policy, and interaction volume (this blueprint ships SQLite for demo; production replaces the warehouse backend, not the app topology). **Churn training:** periodic batch jobs similar to stage 4 sizing (2 vCPU, 4 GiB RAM) or larger for full-book retrains. **LLM:** no in-app GPU; inference runs on Bedrock or your OpenAI-compatible service (quota and network egress per provider). **Storage:** project disk for SQLite or artifacts in demo; in production use managed warehouse storage plus any LLM seed/cache directories you enable. |
 
 ## Documentation
 
@@ -210,6 +223,7 @@ No GPU is required; LLM inference runs on the external provider.
 - [Architecture diagrams](docs/diagrams/README.md): Mermaid sources and regeneration commands
 - [Cloudera AI documentation](https://docs.cloudera.com/machine-learning/cloud/index.html)
 - [Amazon Bedrock documentation](https://docs.aws.amazon.com/bedrock/)
+- [Third-party notices](NOTICE.txt) — open-source licenses for bundled dependencies
 
 ## License
 
